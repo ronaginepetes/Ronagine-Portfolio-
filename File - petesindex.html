@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronagine Petes | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #16845d;
+    --dark: #103c2e;
+    --light: #eaf7f0;
+    --white: #ffffff;
+    --text: #263b32;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fcf9;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--dark);
+    padding: 16px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #70dfab;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #70dfab;
+}
+
+.menu {
+    display: none;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 27px;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 8%;
+    background: linear-gradient(135deg, #d9f5e5, #ffffff, #c5ead7);
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: appear 1s ease;
+}
+
+.hero .small {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    color: var(--dark);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #53665c;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 13px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-4px);
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    color: var(--dark);
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: var(--green);
+}
+
+.about {
+    text-align: center;
+    max-width: 950px;
+    margin: auto;
+}
+
+.about p {
+    margin: 15px auto;
+    color: #64736b;
+}
+
+.skills {
+    background: var(--light);
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #164b3210;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+}
+
+.skill-card h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.projects {
+    background: #f8fcf9;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px #164b3212;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+}
+
+.project-banner {
+    height: 190px;
+    background: linear-gradient(135deg, #105d43, #55bb86);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: #65756c;
+    font-size: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.tags span {
+    background: #e5f5eb;
+    color: #16845d;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.capstone {
+    background: var(--light);
+}
+
+.capstone-box {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #164b3210;
+}
+
+.capstone-box h3 {
+    color: var(--green);
+    margin: 20px 0 10px;
+}
+
+.capstone-box ul {
+    padding-left: 25px;
+    margin-top: 12px;
+}
+
+.capstone-box li {
+    margin: 7px 0;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+.contact a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: var(--dark);
+    text-align: center;
+    color: white;
+    padding: 25px;
+}
+
+footer span {
+    color: #70dfab;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 768px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .skill-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+    }
+
+    .capstone-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">RONAGINE<span>.</span></div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-content">
+    <p class="small">WELCOME TO MY PERSONAL PORTFOLIO</p>
+
+    <h1>Hello, I'm <span>Ronagine Petes</span></h1>
+
+    <h2>Information Technology Student</h2>
+
+    <p>
+        Passionate about technology, web development,
+        and creating innovative systems that can help
+        people in their everyday lives.
+    </p>
+
+    <a href="#projects" class="btn">Explore My Projects →</a>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <p>
+        My name is Ronagine Petes. I am an Information
+        Technology student who is interested in website
+        development, programming, and computer systems.
+    </p>
+
+    <p>
+        I continuously develop my knowledge and skills
+        through school activities and practical projects.
+        My goal is to become a successful IT professional
+        and create useful, accessible, and user-friendly
+        websites and applications.
+    </p>
+</div>
+</section>
+
+<section class="skills" id="skills">
+<h2 class="section-title">My Technical <span>Skills</span></h2>
+
+<div class="skill-grid">
+
+    <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML5</h3>
+        <p>Creating and structuring web pages.</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>CSS3</h3>
+        <p>Designing beautiful responsive websites.</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <h3>JavaScript</h3>
+        <p>Developing interactive web features.</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">📁</div>
+        <h3>Git and GitHub</h3>
+        <p>Managing and sharing project source code.</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <h3>Database Concepts</h3>
+        <p>Learning organized data management.</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Making websites work on mobile devices.</p>
+    </div>
+
+</div>
+</section>
+
+<section class="projects" id="projects">
+<h2 class="section-title">My Featured <span>Projects</span></h2>
+
+<div class="project-grid">
+
+<article class="project-card">
+    <div class="project-banner">CEMETRACK</div>
+
+    <div class="project-info">
+        <h3>CemeTrack Website</h3>
+
+        <p>
+            Comprehensive Lot Rental, Exhumation Monitoring
+            and Debt Collecting Website. A proposed system
+            designed to organize cemetery records, lot
+            rentals, payments, burials, and exhumation
+            schedules.
+        </p>
+
+        <div class="tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Database</span>
+        </div>
+    </div>
+</article>
+
+<article class="project-card">
+    <div class="project-banner">WEB DESIGN</div>
+
+    <div class="project-info">
+        <h3>Responsive Web Design</h3>
+
+        <p>
+            A web design practice project focused on
+            creating a simple, organized, and responsive
+            website layout for different screen sizes.
+        </p>
+
+        <div class="tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Responsive</span>
+        </div>
+    </div>
+</article>
+
+<article class="project-card">
+    <div class="project-banner">CIT 240</div>
+
+    <div class="project-info">
+        <h3>Personal Portfolio</h3>
+
+        <p>
+            A personal website that presents my
+            background, technical skills, school
+            projects, and experiences in CIT 240.
+        </p>
+
+        <div class="tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+        </div>
+    </div>
+</article>
+
+</div>
+</section>
+
+<section class="capstone" id="capstone">
+<h2 class="section-title">My Capstone <span>Showcase</span></h2>
+
+<div class="capstone-box">
+
+    <h3>CemeTrack: Comprehensive Lot Rental,
+    Exhumation Monitoring and Debt Collecting Website</h3>
+
+    <p>
+        CemeTrack is a proposed website that aims to make
+        cemetery management more organized, efficient,
+        and convenient. It helps administrators manage
+        cemetery lot information, monitor rental payments,
+        and schedule burial and exhumation activities.
+    </p>
+
+    <h3>Main System Features</h3>
+
+    <ul>
+        <li>Cemetery lot availability monitoring</li>
+        <li>Lot rental and client information management</li>
+        <li>Payment records and debt monitoring</li>
+        <li>Burial scheduling and management</li>
+        <li>Exhumation schedule monitoring</li>
+        <li>Payment deadline and expiration reminders</li>
+        <li>Organized cemetery records</li>
+    </ul>
+
+    <h3>Project Goal</h3>
+
+    <p>
+        The main goal of CemeTrack is to help improve
+        cemetery management by providing an organized
+        way to handle lot rentals, payments, and
+        important schedules.
+    </p>
+
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title">Contact <span>Me</span></h2>
+
+<p>Thank you for visiting my personal portfolio!</p>
+
+<p>Email: your-email@example.com</p>
+
+<p>GitHub:
+<a href="https://github.com/" target="_blank">My GitHub Profile</a>
+</p>
+
+<p>LinkedIn: Add your profile link here</p>
+
+<br>
+
+<a href="mailto:your-email@example.com" class="btn">
+Send Me an Email
+</a>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 <span>Ronagine Petes</span></p>
+    <p>Personal Portfolio | CIT 240</p>
+    <p>Designed with dedication and creativity.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.getElementById("navLinks").classList.remove("show");
+    });
+});
+</script>
+
+</body>
+</html>
